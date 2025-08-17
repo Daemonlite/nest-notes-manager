@@ -5,6 +5,8 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { JwtModule } from '@nestjs/jwt';
+import { RedisModule } from './redis/redis.module';
+import { MailerModule } from './mailer/mailer.module';
 
 @Module({
   imports: [
@@ -25,6 +27,8 @@ import { JwtModule } from '@nestjs/jwt';
       }),
     }),
     AuthModule,
+    RedisModule,
+    MailerModule,
   ],
   controllers: [AppController],
   providers: [AppService],
