@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 import { Request } from 'express';
 
 export interface AuthRequest extends Request {
-  user?: JwtPayload; // store decoded JWT payload here
+  user: JwtPayload; // store decoded JWT payload here
 }
 
 interface JwtPayload {
