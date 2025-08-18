@@ -26,7 +26,7 @@ export class MailerService {
     return otp;
   }
 
-  async sendOtp(to: string): Promise<SMTPTransport.SentMessageInfo> {
+  async sendOtp(to: string): Promise<SMTPTransport.SentMessageInfo | Error> {
     Logger.log(`Sending OTP to ${to}`);
     const otp = this.generateOtp();
     Logger.log(`Generated OTP: ${otp}`);
@@ -52,8 +52,8 @@ export class MailerService {
 
     try {
       return await this.transporter.sendMail(mailOptions);
-    } catch (error) {
-      Logger.error('❌ Failed to send OTP email:', error);
+    } catch (error: unknown) {
+      Logger.error('Failed to send OTP email:', error);
       throw new Error('Failed to send OTP email');
     }
   }
